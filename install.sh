@@ -36,4 +36,6 @@ launcher.chmod(0o755)
 print('桌面入口：'+str(launcher))
 PY
 echo '安装完成。AI 归类、建议和剪辑需要另外安装并登录 Codex CLI；音乐模型是可选依赖。'
-"$DEST/.venv/bin/python" "$DEST/scripts/start_home.py"
+if [ "${CUTDESK_NO_OPEN:-0}" != 1 ]; then
+  "$DEST/.venv/bin/python" "$DEST/scripts/start_home.py"
+fi
